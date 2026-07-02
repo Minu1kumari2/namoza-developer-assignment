@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Orthopaedic Consultation | OrthoNow</title>
+<meta name="description" content="Expert orthopaedic opinion for knee and back pain. 9 clinics across Bengaluru, Hyderabad and Chennai. Book your consultation today.">
+
+<style>
+  /* ---------- RESET & BASE ---------- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.5;
+    background: #ffffff;
+  }
+
+  img, svg {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0b6e4f;
+  }
+
+  /* ---------- HERO SECTION ---------- */
+  .hero {
+    padding: 40px 0 30px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  h1 {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0b1f17;
+    margin-bottom: 14px;
+  }
+
+  .subheadline {
+    font-size: 17px;
+    color: #4a4a4a;
+    margin-bottom: 22px;
+    max-width: 480px;
+  }
+
+  /* ---------- TRUST BAR ---------- */
+  .trust-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 10px;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+  }
+
+  .trust-item .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0b6e4f;
+    flex-shrink: 0;
+  }
+
+  /* ---------- FORM CARD ---------- */
+  .form-card {
+    background: #f6f9f7;
+    border: 1px solid #e2ece6;
+    border-radius: 14px;
+    padding: 26px;
+    position: sticky;
+    top: 20px;
+  }
+
+  .form-card h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+    color: #0b1f17;
+  }
+
+  .form-card .form-sub {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  input[type="text"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 16px;
+    border: 1px solid #ccd6d0;
+    border-radius: 8px;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="tel"]:focus {
+    border-color: #0b6e4f;
+  }
+
+  .cta-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: #0b6e4f;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .cta-btn:hover {
+    background: #095c41;
+  }
+
+  .form-note {
+    font-size: 12px;
+    color: #888;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* ---------- THANK YOU STATE ---------- */
+  .thank-you {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .thank-you .check {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #0b6e4f;
+    color: #fff;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .thank-you h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+    color: #0b1f17;
+  }
+
+  .thank-you p {
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* ---------- CREDIBILITY STRIP (below fold) ---------- */
+  .credibility {
+    background: #f6f9f7;
+    padding: 34px 0;
+    margin-top: 30px;
+  }
+
+  .credibility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+
+  .credibility-grid .stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0b6e4f;
+  }
+
+  .credibility-grid .stat-label {
+    font-size: 13px;
+    color: #555;
+    margin-top: 4px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px 0;
+    font-size: 12px;
+    color: #999;
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width: 720px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    h1 {
+      font-size: 26px;
+    }
+
+    .subheadline {
+      font-size: 15px;
+    }
+
+    .form-card {
+      position: static;
+      order: -1;
+    }
+
+    .credibility-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .trust-bar {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="logo">OrthoNow</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- LEFT: Headline + trust -->
+      <div>
+        <h1>Knee or back pain slowing you down? Get an expert orthopaedic opinion.</h1>
+        <p class="subheadline">
+          Book a consultation with a board-certified orthopaedic specialist at OrthoNow —
+          9 clinics across Bengaluru, Hyderabad and Chennai. Fast appointments, no referral needed.
+        </p>
+
+        <div class="trust-bar">
+          <div class="trust-item"><span class="dot"></span> 50,000+ patients treated</div>
+          <div class="trust-item"><span class="dot"></span> Board-certified surgeons</div>
+          <div class="trust-item"><span class="dot"></span> 9 clinics, 3 cities</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="form-card">
+
+        <div id="formContainer">
+          <h2>Book Your Consultation</h2>
+          <p class="form-sub">Takes less than 30 seconds. Our team will call you to confirm a slot.</p>
+
+          <form id="consultationForm">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required placeholder="e.g. Minu Kumari">
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required placeholder="e.g. 7739771643" pattern="[0-9]{10}" maxlength="10">
+            </div>
+
+            <button type="submit" class="cta-btn">Book Free Consultation</button>
+            <p class="form-note">We'll call within 2 hours to confirm your appointment.</p>
+          </form>
+        </div>
+
+        <div class="thank-you" id="thankYouState">
+          <div class="check">✓</div>
+          <h3>Thank you! Your request is confirmed.</h3>
+          <p>Our team will call you shortly to schedule your consultation.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="credibility">
+  <div class="container">
+    <div class="credibility-grid">
+      <div>
+        <div class="stat-number">9</div>
+        <div class="stat-label">Clinic locations</div>
+      </div>
+      <div>
+        <div class="stat-number">15+ yrs</div>
+        <div class="stat-label">Average surgeon experience</div>
+      </div>
+      <div>
+        <div class="stat-number">50,000+</div>
+        <div class="stat-label">Patients treated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 OrthoNow. All rights reserved.
+</footer>
+
+<script>
+  // ---------------------------------------------------------
+  // Form submit handler
+  // - Prevents default page reload
+  // - Pushes a custom event + parameters to GTM's dataLayer
+  // - Swaps form UI for a thank-you confirmation state
+  // ---------------------------------------------------------
+  document.getElementById('consultationForm').addEventListener('submit', function (e) {
+    e.preventDefault(); // stop the browser from reloading the page
+
+    var nameValue = document.getElementById('name').value.trim();
+    var phoneValue = document.getElementById('phone').value.trim();
+
+    // Initialize dataLayer if GTM snippet hasn't already done so
+    window.dataLayer = window.dataLayer || [];
+
+    // Push the conversion event GTM will listen for
+    window.dataLayer.push({
+      event: 'consultation_form_submitted',
+      lead_source: 'google_ads_landing_page',
+      phone_provided: phoneValue.length > 0,
+      form_location: 'hero_form'
+    });
+
+    // Swap form for thank-you message, no reload
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('thankYouState').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
